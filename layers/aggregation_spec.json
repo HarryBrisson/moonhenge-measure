@@ -1,0 +1,57 @@
+{
+ "contract": "byop/v1",
+ "source": "moonhenge",
+ "source_url": "https://moonhenge.zagwa.org/areas.html",
+ "layers": {
+  "residents": {
+   "file": "residents.geojson",
+   "kind": "points",
+   "value": "a populated 2020 Census block: pop, and pop x the three-star moonhenge nights of 2027 within 400 m of it",
+   "as_of": "2026-12-07"
+  },
+  "standing_points": {
+   "file": "standing_points.geojson",
+   "kind": "points",
+   "value": "a place to stand, one every 30 m along Chicago's streets and paths, with its two-star-or-better moonhenge nights in 2027",
+   "as_of": "2026-12-07"
+  }
+ },
+ "metrics": {
+  "moonhenge_finest_nights_nearby": {
+   "layer": "residents",
+   "combine": "ratio",
+   "numerator": "pop_x_nights",
+   "denominator": "pop",
+   "unit": "nights per year",
+   "direction": "higher",
+   "label": "Finest Moonhenge Nights Nearby",
+   "description": "Nights a year the average resident has a three-star view of the low moon between buildings within a five-minute walk. See them at moonhenge.zagwa.org.",
+   "methodology": "Cook County's 2022 LIDAR surface (Illinois State Geological Survey), read at 1.5 m. From a point every 30 m along streets and paths, a sight line in each half degree of the compass a low moon can be in records how high the city reaches. Every moonrise and moonset of 2027 is then followed minute by minute against each point's skyline and scored as on moonhenge.zagwa.org (minutes in view, how low, how well held between buildings, moon phase, how dark the sky), with a clear sky assumed. A finest night scores 70 of 100 or more (three stars). For each populated 2020 Census block, the nights on which at least one point within 400 m (straight line) has one are counted once each, then averaged over residents. Street level only; trees count against a view; weather is left out.",
+   "category": "physical_environment",
+   "extra_categories": [
+    "culture"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "moon, moonrise, moonset, skyline, view, night, lidar, walk"
+  },
+  "moonhenge_nights_per_spot": {
+   "layer": "standing_points",
+   "combine": "ratio",
+   "numerator": "nights",
+   "denominator": "one",
+   "unit": "nights per year",
+   "direction": "higher",
+   "label": "Moonhenge Nights per Spot",
+   "description": "Nights a year with a good view (two stars or better) of the low moon between buildings from a typical spot on the area's streets and paths.",
+   "methodology": "Cook County's 2022 LIDAR surface (Illinois State Geological Survey), read at 1.5 m. From a point every 30 m along streets and paths, a sight line in each half degree of the compass a low moon can be in records how high the city reaches. Every moonrise and moonset of 2027 is then followed minute by minute against each point's skyline and scored as on moonhenge.zagwa.org (minutes in view, how low, how well held between buildings, moon phase, how dark the sky), with a clear sky assumed. A good night scores 45 of 100 or more (two stars). The count is averaged over every place to stand in the area. Street level only; trees count against a view; weather is left out.",
+   "category": "physical_environment",
+   "extra_categories": [
+    "culture"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "moon, moonrise, moonset, skyline, view, night, lidar, streets"
+  }
+ }
+}
